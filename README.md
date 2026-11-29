@@ -734,6 +734,17 @@ await client.getTrackedBet(betId);
 await client.untrackBet(betId);
 ```
 
+### Share a bet slip
+
+One public link instead of a screenshot: stake, to win, live score and the
+player's stat so far vs the line, then won/lost/push.
+
+```ts
+const slip = await client.createSlip({ title: "Sunday card" }); // open tracked bets
+console.log(slip.url); // https://prop-line.com/slip/...
+await client.getSlip(slip.slip_id); // live status, no key needed
+```
+
 Sending the same `ref` again returns the bet already held. A bet that cannot be
 matched comes back `status: "rejected"` with a `reason` and is not stored.
 

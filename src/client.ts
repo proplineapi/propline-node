@@ -10,6 +10,8 @@ import type {
   TrackedBetsResponse,
   RecordProfile,
   VerifiedRecord,
+  BetSlip,
+  BetSlipLink,
   ParlayLegInput,
   ParlayPriceResponse,
   IdLookupResponse,
@@ -2387,6 +2389,35 @@ export class PropLine {
     return this._request<VerifiedRecord>("GET", `/records/${encodeURIComponent(handle)}`, {
       params: { limit: options.limit, before_id: options.beforeId },
     });
+  }
+
+  /**
+   * Make a public share link for some of your tracked bets
+   * (`https://prop-line.com/slip/{slip_id}`). Omit `betIds` to share your
+   * open bets (newest 20). Up to 20 bets per slip. Hobby+.
+   */
+  createSlip(options: { betIds?: number[]; title?: string } = {}): Promise<BetSlipLink> {
+    return this._request<BetSlipLink>("POST", "/slips", {
+      body: { bet_ids: options.betIds, title: options.title },
+    });
+  }
+
+  /** Your shared slips, newest first. */
+  listSlips(): Promise<BetSlipLink[]> {
+    return this._request<BetSlipLink[]>("GET", "/slips");
+  }
+
+  /** Take a share link down. The bets themselves are untouched. */
+  deleteSlip(slipId: string): Promise<void> {
+    return this._request<void>("DELETE", `/slips/${encodeURIComponent(slipId)}`);
+  }
+
+  /**
+   * A shared slip with live status: stake, to win, score, period / clock
+   * and the player's stat so far vs the line. No paid plan needed.
+   */
+  getSlip(slipId: string): Promise<BetSlip> {
+    return this._request<BetSlip>("GET", `/slips/${encodeURIComponent(slipId)}`);
   }
 
   /**

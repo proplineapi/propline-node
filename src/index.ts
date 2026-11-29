@@ -76,6 +76,9 @@ export type {
   RecordLeg,
   RecordPick,
   VerifiedRecord,
+  BetSlip,
+  BetSlipLeg,
+  BetSlipLink,
   ParlayLegInput,
   ParlayLegPriced,
   ParlayPriceResponse,
@@ -232,4 +235,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.84.0";
+export const VERSION = "0.85.0";

@@ -2416,3 +2416,75 @@ export interface HistoryCoverageResponse {
   sport_key: string;
   bookmakers: HistoryCoverageBook[];
 }
+
+/** A shareable bet slip (POST /v1/slips). */
+export interface BetSlipLink {
+  slip_id: string;
+  url: string;
+  title: string | null;
+  bet_ids: number[];
+  created_at: string | null;
+}
+
+export interface BetSlipLeg {
+  sport_key: string | null;
+  event_id: number | null;
+  event: string | null;
+  market: string | null;
+  selection: string | null;
+  side: string | null;
+  point: number | null;
+  period: string | null;
+  team: string | null;
+  bookmaker: string | null;
+  price: number | null;
+  result: string | null;
+  actual_value: number | null;
+  game: {
+    status: string;
+    home_team: string;
+    away_team: string;
+    home_score: number | null;
+    away_score: number | null;
+    period: string | null;
+    clock: string | null;
+    commence_time: string | null;
+  } | null;
+  progress: {
+    kind: "player" | "total";
+    stat_type: string;
+    stat_label: string;
+    value: number;
+    line: number | null;
+  } | null;
+}
+
+/** A shared slip with live status (GET /v1/slips/{slip_id}). */
+export interface BetSlip {
+  slip_id: string;
+  title: string | null;
+  created_at: string;
+  updated_at: string;
+  summary: {
+    bets: number;
+    open: number;
+    won: number;
+    lost: number;
+    push_or_void: number;
+    staked: number;
+    to_win: number;
+    profit: number;
+  };
+  bets: Array<{
+    status: string;
+    result: string | null;
+    stake: number | null;
+    price: number | null;
+    to_win: number | null;
+    payout: number | null;
+    profit: number | null;
+    parlay: boolean;
+    settled_at: string | null;
+    legs: BetSlipLeg[];
+  }>;
+}
