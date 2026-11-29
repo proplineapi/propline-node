@@ -2175,6 +2175,33 @@ export interface LineupsOptions {
   eventId?: number;
 }
 
+export interface PlayerIdsOptions {
+  /** Team name or abbreviation, e.g. "BOS". */
+  team?: string;
+  /** Name substring, case-insensitive. */
+  search?: string;
+}
+
+export interface PlayerIdRow {
+  /** Our id, the same one on odds outcomes ("nba:{personId}"). */
+  player_id: string;
+  name: string;
+  team: string | null;
+  team_abbr: string | null;
+  nba_person_id: string;
+  /** Null unless team + name match exactly one ESPN athlete. */
+  espn_athlete_id: string | null;
+  updated_at: string;
+}
+
+export interface PlayerIdsResponse {
+  sport: string;
+  count: number;
+  espn_matched: number;
+  updated_at: string | null;
+  players: PlayerIdRow[];
+}
+
 export interface LineupChange {
   event_id: number | null;
   game_date: string;

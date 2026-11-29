@@ -43,6 +43,8 @@ import type {
   SplitHistory,
   SplitHistoryOptions,
   LineupsResponse,
+  PlayerIdsOptions,
+  PlayerIdsResponse,
   LineupsOptions,
   LineupHistory,
   LineupHistoryOptions,
@@ -1256,6 +1258,22 @@ export class PropLine {
     return this._request<LineupsResponse>(
       "GET",
       `/sports/${encodeURIComponent(sport)}/lineups`,
+      { params }
+    );
+  }
+
+  /**
+   * Player id crosswalk (free tier, NBA): every active player with our
+   * `player_id`, `nba_person_id` and `espn_athlete_id` (null unless team +
+   * name match one player on each side). Refreshed daily.
+   */
+  getPlayerIds(sport = "basketball_nba", options: PlayerIdsOptions = {}): Promise<PlayerIdsResponse> {
+    const params: Record<string, string> = {};
+    if (options.team) params.team = options.team;
+    if (options.search) params.search = options.search;
+    return this._request<PlayerIdsResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/players/ids`,
       { params }
     );
   }

@@ -146,6 +146,9 @@ export type {
   LineupTeam,
   LineupGame,
   LineupsResponse,
+  PlayerIdsOptions,
+  PlayerIdRow,
+  PlayerIdsResponse,
   LineupsOptions,
   LineupChange,
   LineupHistory,
@@ -229,4 +232,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.83.0";
+export const VERSION = "0.84.0";
