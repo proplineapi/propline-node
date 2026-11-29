@@ -243,6 +243,15 @@ export interface GetOddsOptions {
    */
   includeDepth?: boolean;
   /**
+   * When true, every outcome of an exchange or prediction market (Kalshi,
+   * Polymarket, Polymarket US, Novig, ProphetX, Matchbook, Smarkets, Betfair
+   * Exchange, SX Bet, BetDEX) carries `price_after_fees` — the American price
+   * a retail taker actually gets after that venue's published fee — and its
+   * bookmaker block carries `fee_rule`. `price` stays gross.
+   * PropLine-specific (`includeFees=true`).
+   */
+  includeFees?: boolean;
+  /**
    * When true, PrizePicks projections marked over-only also return their
    * Under leg, and every PrizePicks outcome carries `allowed_wager_types`
    * (`"over"` or `"under_or_over"`, PrizePicks' own value). By default the
@@ -920,6 +929,7 @@ export class PropLine {
     if (options.includeBookIds) params.includeBookIds = "true";
     if (options.includeDepth) params.includeDepth = "true";
     if (options.includeRestricted) params.includeRestricted = "true";
+    if (options.includeFees) params.includeFees = "true";
     const sp = encodeURIComponent(sport);
     if (options.eventId !== undefined) {
       return this._request<OddsResponse>(

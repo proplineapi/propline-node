@@ -184,6 +184,11 @@ export interface Outcome {
   /** Lay levels beyond `lay_price`, best-first (up to 3). */
   lay_depth?: DepthLevel[];
   /**
+   * Fee-inclusive American price after the venue's published fee
+   * (exchanges and prediction markets). Only with `includeFees: true`.
+   */
+  price_after_fees?: number | null;
+  /**
    * PrizePicks' own direction flag for this pick (`"over"`,
    * `"under_or_over"`). Only present when the request passed
    * `includeRestricted: true`, and only on books that publish it.
@@ -286,6 +291,8 @@ export type LineType = "main" | "alternate" | "milestone";
 export interface Bookmaker {
   key: string;
   title: string;
+  /** The fee rule behind `price_after_fees`. Only with `includeFees: true`. */
+  fee_rule?: string;
   /**
    * Public event-page URL at this book. Only set when the request
    * passed `includeLinks: true` and the book has a verified URL
