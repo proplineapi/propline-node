@@ -174,6 +174,12 @@ export interface Outcome {
    */
   depth?: DepthLevel[];
   /**
+   * Exact decimal price on Novig, Kalshi, Polymarket, Polymarket US and
+   * ProphetX (`price` is rounded to a whole American number). Only present
+   * with `includeDepth: true`.
+   */
+  price_decimal?: number;
+  /**
    * Exchange LAY side (Betfair Exchange, Matchbook, Smarkets, SX Bet,
    * BetDEX): best price to bet AGAINST this outcome, American odds. Only
    * present with `includeDepth: true` and when the book has a lay offer.
