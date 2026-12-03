@@ -455,6 +455,9 @@ sportsbook's own event ids.
 for (const e of await client.getEventIds("baseball_mlb")) {
   console.log(e.id, e.espn_event_id, e.mlb_game_pk, Object.keys(e.books));
 }
+
+// Past season: pass a date range (YYYY-MM-DD, UTC, up to 400 days)
+await client.getEventIds("basketball_nba", { from: "2025-10-01", to: "2026-06-30" });
 ```
 
 ### Sportsbook accuracy report (free)

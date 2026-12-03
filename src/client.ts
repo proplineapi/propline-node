@@ -1152,9 +1152,14 @@ export class PropLine {
    * to 30 days ahead, with the ids needed to join PropLine events onto
    * ESPN (`espn_event_id`), the MLB Stats API (`mlb_game_pk`) and each
    * sportsbook's own event id + link (`books`).
+   *
+   * Pass `from` / `to` (YYYY-MM-DD, UTC, span up to 400 days) to list past
+   * events, e.g. `{ from: "2025-10-01", to: "2026-06-30" }`.
    */
-  getEventIds(sport: string): Promise<EventIds[]> {
-    return this._request<EventIds[]>("GET", `/sports/${encodeURIComponent(sport)}/ids`);
+  getEventIds(sport: string, opts: { from?: string; to?: string } = {}): Promise<EventIds[]> {
+    return this._request<EventIds[]>("GET", `/sports/${encodeURIComponent(sport)}/ids`, {
+      params: { from: opts.from, to: opts.to },
+    });
   }
 
   /**
