@@ -175,8 +175,8 @@ export interface Outcome {
   depth?: DepthLevel[];
   /**
    * Exact decimal price on Novig, Kalshi, Polymarket, Polymarket US and
-   * ProphetX (`price` is rounded to a whole American number). Only present
-   * with `includeDepth: true`.
+   * ProphetX (`price` is rounded to a whole American number). Omitted on
+   * other books.
    */
   price_decimal?: number;
   /**
@@ -959,6 +959,8 @@ export interface SteamMove {
 /** One side of a `line_movement` webhook payload (`previous` / `current`). */
 export interface LineMovementPrice {
   price_american: number | null;
+  /** Exact decimal price on Novig, Kalshi, Polymarket, Polymarket US, ProphetX; `null` elsewhere. */
+  price_decimal?: number | null;
   point: number | null;
   /** Dollars stakeable at this price (exchanges / Pinnacle); `null` for other books. */
   liquidity?: number | null;
