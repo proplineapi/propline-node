@@ -49,6 +49,7 @@ import type {
   PlayerIdsResponse,
   NbaPlaysResponse,
   NhlPlaysResponse,
+  FootballPlaysResponse,
   LineupsOptions,
   LineupHistory,
   LineupHistoryOptions,
@@ -1260,6 +1261,21 @@ export class PropLine {
       "GET",
       `/sports/${encodeURIComponent(sport)}/injuries/history`,
       { params }
+    );
+  }
+
+  /**
+   * NFL or college football play-by-play for one game (free tier): every
+   * ESPN play with `participants` (`espn:{athleteId}` + role), down,
+   * distance, yard line, yards and score.
+   */
+  getFootballPlays(
+    eventId: number | string,
+    sport: "football_nfl" | "football_ncaaf" = "football_nfl"
+  ): Promise<FootballPlaysResponse> {
+    return this._request<FootballPlaysResponse>(
+      "GET",
+      `/sports/${sport}/events/${encodeURIComponent(String(eventId))}/plays`
     );
   }
 

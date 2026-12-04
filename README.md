@@ -493,7 +493,7 @@ const h = await client.getLineupHistory("basketball_nba", { days: 1 });
 for (const c of h.changes) console.log(c.changed_at, c.player_name, c.old_role, "->", c.new_role);
 ```
 
-### NBA and NHL play-by-play (free)
+### Play-by-play: NBA, NHL, NFL, college football (free)
 
 Every play of one NBA game (2019-20 season on): period, clock, player ids,
 shots with assist and blocker, fouls, free throws, substitutions, starters,
@@ -509,6 +509,10 @@ for (const p of g.plays)
 const h = await client.getNhlPlays(916687);
 const goal = h.plays.find((p) => p.type === "goal");
 console.log(goal?.player_id, goal?.strength, goal?.on_ice);
+
+// NFL / college football: every player on each play, with a role
+const f = await client.getFootballPlays(893830, "football_nfl");
+for (const p of f.plays.slice(0, 5)) console.log(p.clock, p.type, p.participants.map((x) => `${x.role}:${x.name}`));
 ```
 
 ### Injury reports (free)

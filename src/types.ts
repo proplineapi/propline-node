@@ -2347,6 +2347,59 @@ export interface NhlPlaysResponse {
   plays: NhlPlay[];
 }
 
+export interface FootballSpot {
+  down: number | null;
+  distance: number | null;
+  yard_line: number | null;
+  yards_to_endzone: number | null;
+  text: string | null;
+}
+
+export interface FootballPlay {
+  id: string | null;
+  sequence: number | null;
+  period: number;
+  clock: string | null;
+  clock_seconds: number | null;
+  elapsed_seconds: number | null;
+  type: string | null;
+  type_id: string | null;
+  team: "home" | "away" | null;
+  player_id: string | null;
+  participants: { player_id: string; role: string; name: string | null }[];
+  yards: number | null;
+  scoring_play: boolean;
+  score_value: number | null;
+  is_penalty: boolean;
+  is_turnover: boolean;
+  score_home: number | null;
+  score_away: number | null;
+  start: FootballSpot | null;
+  end: FootballSpot | null;
+  description: string | null;
+}
+
+export interface FootballPlaysResponse {
+  event_id: string;
+  sport_key: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  final: boolean;
+  espn_event_id: string;
+  periods: number;
+  players: {
+    player_id: string;
+    espn_athlete_id: number;
+    name: string | null;
+    team: "home" | "away" | null;
+    team_abbr: string | null;
+    jersey: string | null;
+    position: string | null;
+  }[];
+  plays: FootballPlay[];
+}
+
 export interface PlayerIdsResponse {
   sport: string;
   count: number;
