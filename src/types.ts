@@ -2209,6 +2209,75 @@ export interface PlayerIdRow {
   updated_at: string;
 }
 
+export interface NbaPlayPlayer {
+  player_id: string;
+  nba_person_id: number | null;
+  name: string | null;
+  team: "home" | "away";
+  team_tricode: string | null;
+  jersey: string | null;
+  position: string | null;
+  starter: boolean;
+  status: string | null;
+  played: boolean;
+}
+
+export interface NbaPlay {
+  id: number | null;
+  order: number | null;
+  period: number;
+  period_type: string | null;
+  clock: string | null;
+  clock_seconds: number | null;
+  elapsed_seconds: number | null;
+  wall_time: string | null;
+  type: string;
+  sub_type: string | null;
+  descriptor: string | null;
+  qualifiers: string[];
+  team: "home" | "away" | null;
+  team_tricode: string | null;
+  player_id: string | null;
+  player_name: string | null;
+  score_home: number | null;
+  score_away: number | null;
+  description: string | null;
+  shot_result?: "made" | "missed" | null;
+  points?: number;
+  shot_distance?: number | null;
+  x?: number | null;
+  y?: number | null;
+  free_throw_number?: number;
+  free_throws_awarded?: number;
+  assist_player_id?: string;
+  block_player_id?: string;
+  steal_player_id?: string;
+  foul_drawn_player_id?: string;
+  jump_ball_won_player_id?: string;
+  jump_ball_lost_player_id?: string;
+  jump_ball_recovered_player_id?: string;
+  official_id?: number;
+  shot_play_id?: number;
+  on_court: { home: string[]; away: string[] };
+}
+
+export interface NbaPlaysResponse {
+  event_id: string;
+  sport_key: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  final: boolean;
+  nba_game_id: string | null;
+  game_status: string | null;
+  periods: number;
+  starters: { home: string[]; away: string[] };
+  players: NbaPlayPlayer[];
+  on_court_verified: boolean;
+  on_court_mismatches: number;
+  plays: NbaPlay[];
+}
+
 export interface PlayerIdsResponse {
   sport: string;
   count: number;

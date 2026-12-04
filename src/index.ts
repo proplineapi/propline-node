@@ -152,6 +152,9 @@ export type {
   PlayerIdsOptions,
   PlayerIdRow,
   PlayerIdsResponse,
+  NbaPlaysResponse,
+  NbaPlay,
+  NbaPlayPlayer,
   LineupsOptions,
   LineupChange,
   LineupHistory,
@@ -235,4 +238,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.87.2";
+export const VERSION = "0.88.0";

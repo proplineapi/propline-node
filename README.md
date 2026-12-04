@@ -493,6 +493,19 @@ const h = await client.getLineupHistory("basketball_nba", { days: 1 });
 for (const c of h.changes) console.log(c.changed_at, c.player_name, c.old_role, "->", c.new_role);
 ```
 
+### NBA play-by-play (free)
+
+Every play of one NBA game (2019-20 season on): period, clock, player ids,
+shots with assist and blocker, fouls, free throws, substitutions, starters,
+and the five players on court for each team after every play.
+
+```ts
+const g = await client.getEventPlays(852580);
+console.log(g.starters, g.on_court_verified);
+for (const p of g.plays)
+  if (p.block_player_id) console.log(p.period, p.clock, p.player_id, "blocked by", p.block_player_id);
+```
+
 ### Injury reports (free)
 
 Current injury report for NFL, NCAAF, NBA, WNBA, NHL and MLB, plus every

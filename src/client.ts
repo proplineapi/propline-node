@@ -47,6 +47,7 @@ import type {
   LineupsResponse,
   PlayerIdsOptions,
   PlayerIdsResponse,
+  NbaPlaysResponse,
   LineupsOptions,
   LineupHistory,
   LineupHistoryOptions,
@@ -1258,6 +1259,19 @@ export class PropLine {
       "GET",
       `/sports/${encodeURIComponent(sport)}/injuries/history`,
       { params }
+    );
+  }
+
+  /**
+   * NBA play-by-play for one game (free tier, 2019-20 season on): every play
+   * with period, clock, player ids (`nba:{personId}`), shots with assist and
+   * blocker ids, fouls, free throws, substitutions, the starters, and
+   * `on_court` (five ids per team after each play) with `on_court_verified`.
+   */
+  getEventPlays(eventId: number | string, sport = "basketball_nba"): Promise<NbaPlaysResponse> {
+    return this._request<NbaPlaysResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/events/${encodeURIComponent(String(eventId))}/plays`
     );
   }
 
