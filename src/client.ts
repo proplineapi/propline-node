@@ -48,6 +48,7 @@ import type {
   PlayerIdsOptions,
   PlayerIdsResponse,
   NbaPlaysResponse,
+  NhlPlaysResponse,
   LineupsOptions,
   LineupHistory,
   LineupHistoryOptions,
@@ -1259,6 +1260,18 @@ export class PropLine {
       "GET",
       `/sports/${encodeURIComponent(sport)}/injuries/history`,
       { params }
+    );
+  }
+
+  /**
+   * NHL play-by-play for one game (free tier): every event (goals, shots,
+   * blocks, faceoffs, hits, penalties) with `nhl:{playerId}` ids, rink x/y,
+   * strength, and `on_ice` players per team from the NHL's shift charts.
+   */
+  getNhlPlays(eventId: number | string): Promise<NhlPlaysResponse> {
+    return this._request<NhlPlaysResponse>(
+      "GET",
+      `/sports/hockey_nhl/events/${encodeURIComponent(String(eventId))}/plays`
     );
   }
 

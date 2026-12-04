@@ -2278,6 +2278,75 @@ export interface NbaPlaysResponse {
   plays: NbaPlay[];
 }
 
+export interface NhlPlayPlayer {
+  player_id: string;
+  nhl_player_id: number;
+  name: string;
+  team: "home" | "away" | null;
+  sweater: number | null;
+  position: string | null;
+}
+
+export interface NhlStrength {
+  away_goalie: number;
+  away_skaters: number;
+  home_skaters: number;
+  home_goalie: number;
+}
+
+export interface NhlPlay {
+  id: number | null;
+  order: number | null;
+  period: number;
+  period_type: string | null;
+  clock: string | null;
+  clock_seconds: number | null;
+  time_in_period: string | null;
+  elapsed_seconds: number | null;
+  type: string;
+  team: "home" | "away" | null;
+  player_id: string | null;
+  score_home: number;
+  score_away: number;
+  strength: NhlStrength | null;
+  situation_code: string | null;
+  assist1_player_id?: string;
+  assist2_player_id?: string;
+  block_player_id?: string;
+  goalie_in_net_id?: string;
+  faceoff_loser_id?: string;
+  hittee_player_id?: string;
+  penalty_drawn_by_id?: string;
+  served_by_player_id?: string;
+  x?: number | null;
+  y?: number | null;
+  zone?: string;
+  shot_type?: string | null;
+  miss_reason?: string;
+  penalty?: { type: string | null; name: string | null; minutes: number | null };
+  stoppage_reason?: string;
+  on_ice?: { home: string[]; away: string[] };
+  on_ice_matches_strength?: boolean;
+}
+
+export interface NhlPlaysResponse {
+  event_id: string;
+  sport_key: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  final: boolean;
+  nhl_game_id: number | null;
+  game_state: string | null;
+  periods: number;
+  players: NhlPlayPlayer[];
+  on_ice_available: boolean;
+  on_ice_checked: number;
+  on_ice_mismatches: number;
+  on_ice_verified: boolean;
+  plays: NhlPlay[];
+}
+
 export interface PlayerIdsResponse {
   sport: string;
   count: number;
