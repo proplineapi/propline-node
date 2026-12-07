@@ -436,6 +436,12 @@ export interface OddsHistoryMarket {
    * wording. Always null outside `totals`.
    */
   team?: string | null;
+  /**
+   * Every time the book pulled this market inside the requested window, and
+   * when it came back (`reopened_at` null = still pulled). Recorded since
+   * 2026-12-07; empty when redacted.
+   */
+  suspensions?: { suspended_at: string; reopened_at: string | null }[];
   outcomes: OddsHistoryOutcome[];
   [k: string]: unknown;
 }
