@@ -542,6 +542,9 @@ export interface ExportOddsHistoryOptions {
  * Webhook event types. `steam` = cross-book sharp-money alert.
  * `market_suspended` = a book took a market off the board pregame (one
  * delivery per (book, event, player) withdrawal, with `books_agreeing`).
+ * `market_reopened` = a market sent as `market_suspended` is back on the
+ * board, even at unchanged prices (`markets[]` with `suspended_at` and the
+ * current `price`, plus `reopened_at`).
  * `ev` = push version of `/ev`: a fresh pregame price whose EV% against the
  * fair line is within [minEvPct, maxEvPct], once per subscription per price
  * (an analytical signal, not a claim of profit).
@@ -568,6 +571,7 @@ export type WebhookEventType =
   | "resolution"
   | "steam"
   | "market_suspended"
+  | "market_reopened"
   | "ev"
   | "line_added"
   | "line_pulled"
