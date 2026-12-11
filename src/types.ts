@@ -895,6 +895,8 @@ export interface ContextResponse {
   lineup_confirmed: boolean;
   home_plate_umpire: string | null;
   weather: WeatherInfo | null;
+  /** True at a neutral venue (NFL, NCAAF, NCAAB); null when unknown. */
+  neutral_site?: boolean | null;
   updated_at: string | null;
   [k: string]: unknown;
 }
@@ -2209,7 +2211,10 @@ export interface PlayerIdRow {
   name: string;
   team: string | null;
   team_abbr: string | null;
-  nba_person_id: string;
+  jersey: string | null;
+  position: string | null;
+  /** NBA only (absent on football_nfl rows). */
+  nba_person_id?: string | null;
   /** Null unless team + name match exactly one ESPN athlete. */
   espn_athlete_id: string | null;
   updated_at: string;
@@ -2404,6 +2409,19 @@ export interface FootballPlaysResponse {
     position: string | null;
   }[];
   plays: FootballPlay[];
+}
+
+export interface TeamRow {
+  team_key: string;
+  name: string;
+  team_id: string;
+  logo_url: string | null;
+}
+
+export interface TeamsResponse {
+  sport: string;
+  count: number;
+  teams: TeamRow[];
 }
 
 export interface PlayerIdsResponse {

@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 
 import type {
+  TeamsResponse,
   ClvBetInput,
   ClvGradeResponse,
   SettleBetInput,
@@ -346,8 +347,17 @@ function _bookmakersParam(b: string | string[] | undefined): string | undefined 
 }
 
 export interface GetScoresOptions {
-  /** Days back to include (default 3). */
+  /** Days back to include (default 3, max 30). */
   daysFrom?: number;
+  /** First day, YYYY-MM-DD (UTC). Reads past seasons; overrides daysFrom. */
+  dateFrom?: string;
+  /** Last day, YYYY-MM-DD (UTC), inclusive. At most 31 days per call. */
+  dateTo?: string;
+}
+
+export interface GetTeamsOptions {
+  /** Name or key fragment, case-insensitive. */
+  search?: string;
 }
 
 export interface GetMlbGrandSalamiOptions {
@@ -1062,10 +1072,28 @@ export class PropLine {
 
   /** Get game scores and status (free tier). */
   getScores(sport: string, options: GetScoresOptions = {}): Promise<ScoreEvent[]> {
+    const params: Record<string, string | number> = { days_from: options.daysFrom ?? 3 };
+    if (options.dateFrom) params.date_from = options.dateFrom;
+    if (options.dateTo) params.date_to = options.dateTo;
     return this._request<ScoreEvent[]>(
       "GET",
       `/sports/${encodeURIComponent(sport)}/scores`,
-      { params: { days_from: options.daysFrom ?? 3 } }
+      { params }
+    );
+  }
+
+  /**
+   * Team list (free tier): every team with `team_key` (same as
+   * `home_team_key` on events), `name`, `team_id` (same as `home_team_id`)
+   * and `logo_url`. Logo images belong to the leagues.
+   */
+  getTeams(sport: string, options: GetTeamsOptions = {}): Promise<TeamsResponse> {
+    const params: Record<string, string> = {};
+    if (options.search) params.search = options.search;
+    return this._request<TeamsResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/teams`,
+      { params }
     );
   }
 
