@@ -1974,7 +1974,8 @@ export interface SgpMultiQuoteResponse {
   home_team: string;
   away_team: string;
   commence_time: string;
-  bookmaker: "all";
+  /** "all", or the comma list of books that was asked for. */
+  bookmaker: string;
   quotes: SgpQuoteResponse[];
   errors: SgpBookError[];
   best_bookmaker: string | null;

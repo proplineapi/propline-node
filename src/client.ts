@@ -2562,12 +2562,21 @@ export class PropLine {
    * // one charging the smallest correlation reduction:
    * const all = await client.priceSgp("baseball_mlb", 150791, legs, "all");
    * console.log(all.best_bookmaker, all.quotes.map((x) => [x.bookmaker, x.correlation_factor]));
+   *
+   * // Or just some books, as a comma list (same response shape as "all"):
+   * const some = await client.priceSgp("baseball_mlb", 150791, legs, "fanduel,betmgm");
    */
   priceSgp(
     sportKey: string,
     eventId: number | string,
     legs: SgpLegInput[],
     bookmaker: "all",
+  ): Promise<SgpMultiQuoteResponse>;
+  priceSgp(
+    sportKey: string,
+    eventId: number | string,
+    legs: SgpLegInput[],
+    bookmaker: `${string},${string}`,
   ): Promise<SgpMultiQuoteResponse>;
   priceSgp(
     sportKey: string,
