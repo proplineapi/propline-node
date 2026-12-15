@@ -2087,6 +2087,8 @@ export type SplitsMarket = "moneyline" | "spread" | "total";
 export interface SplitSelection {
   selection: string;
   side: "home" | "away" | "draw" | "over" | "under" | null;
+  /** Same id as `home_team_id` / `away_team_id`; null on totals and draws. */
+  team_id: string | null;
   point: number | null;
   /** American odds. */
   price: number | null;
@@ -2101,6 +2103,8 @@ export interface SplitsGame {
   dk_event_id: string;
   home_team: string;
   away_team: string;
+  home_team_id: string | null;
+  away_team_id: string | null;
   commence_time: string | null;
   markets: Partial<Record<SplitsMarket, SplitSelection[]>>;
 }
@@ -2127,6 +2131,8 @@ export interface SplitChange {
   market: SplitsMarket;
   selection: string;
   side: "home" | "away" | "draw" | "over" | "under" | null;
+  /** Same id as `home_team_id` / `away_team_id`; null on totals and draws. */
+  team_id: string | null;
   point: number | null;
   price: number | null;
   handle_pct: number | null;
