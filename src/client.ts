@@ -256,6 +256,13 @@ export interface GetOddsOptions {
    */
   includeFees?: boolean;
   /**
+   * When true, a player-prop outcome on a game in progress carries `decided`
+   * ("won" / "lost") when the live box score already settles it (Over passed
+   * = won, Under passed = lost). Lines are flagged, never removed.
+   * PropLine-specific (`includeDecided=true`).
+   */
+  includeDecided?: boolean;
+  /**
    * When true, PrizePicks projections marked over-only also return their
    * Under leg, and every PrizePicks outcome carries `allowed_wager_types`
    * (`"over"` or `"under_or_over"`, PrizePicks' own value). By default the
@@ -947,6 +954,7 @@ export class PropLine {
     if (options.includeDepth) params.includeDepth = "true";
     if (options.includeRestricted) params.includeRestricted = "true";
     if (options.includeFees) params.includeFees = "true";
+    if (options.includeDecided) params.includeDecided = "true";
     const sp = encodeURIComponent(sport);
     if (options.eventId !== undefined) {
       return this._request<OddsResponse>(

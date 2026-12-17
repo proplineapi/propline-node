@@ -195,6 +195,11 @@ export interface Outcome {
    */
   price_after_fees?: number | null;
   /**
+   * "won" / "lost" when the live box score already settles this player line
+   * on a game in progress. Only with `includeDecided: true`.
+   */
+  decided?: "won" | "lost" | null;
+  /**
    * PrizePicks' own direction flag for this pick (`"over"`,
    * `"under_or_over"`). Only present when the request passed
    * `includeRestricted: true`, and only on books that publish it.
