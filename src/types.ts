@@ -1508,6 +1508,8 @@ export interface Webhook {
   min_price_change_pct: number | null;
   min_steam_score: number | null;
   min_books_agreeing: number | null;
+  /** True when price events stop once the event has started. */
+  pregame_only?: boolean;
   /** `ev` only: minimum EV% (null = 1). */
   min_ev_pct?: number | null;
   /** `ev` only: maximum EV% (null = no cap). */

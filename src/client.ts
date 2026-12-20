@@ -631,6 +631,12 @@ export interface CreateWebhookOptions {
   /** `ev` only: minimum EV% (0-100) to deliver. Unset = 1. Sent as `min_ev_pct`. */
   minEvPct?: number;
   /**
+   * true = stop price events (line_movement, line_added, line_pulled,
+   * market_suspended, market_reopened, availability) once the event has
+   * started. `resolution` still arrives. Sent as `pregame_only`.
+   */
+  pregameOnly?: boolean;
+  /**
    * `ev` only: maximum EV% to deliver (drops implausibly large edges,
    * usually stale prices). Unset = no cap. Sent as `max_ev_pct`.
    */
@@ -678,6 +684,8 @@ export interface UpdateWebhookOptions {
   evFairSource?: string;
   /** Batched delivery (see CreateWebhookOptions.batchMax). 0 = per-event. */
   batchMax?: number;
+  /** Stop price events once the event has started (see CreateWebhookOptions). */
+  pregameOnly?: boolean;
   active?: boolean;
 }
 
@@ -2663,6 +2671,7 @@ function webhookBody(options: CreateWebhookOptions | UpdateWebhookOptions): Reco
     ["maxEvPct", "max_ev_pct"],
     ["evFairSource", "ev_fair_source"],
     ["batchMax", "batch_max"],
+    ["pregameOnly", "pregame_only"],
     ["active", "active"],
   ];
   for (const [src, dst] of map) {
