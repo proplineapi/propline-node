@@ -17,6 +17,7 @@ import type {
   ParlayPriceResponse,
   IdLookupResponse,
   SgpLegInput,
+  SgpOptions,
   SgpQuoteResponse,
   SgpMultiQuoteResponse,
   Sport,
@@ -2581,35 +2582,49 @@ export class PropLine {
    *
    * // Or just some books, as a comma list (same response shape as "all"):
    * const some = await client.priceSgp("baseball_mlb", 150791, legs, "fanduel,betmgm");
+   *
+   * // PropLine's own ESTIMATE of the DraftKings price (not a DraftKings
+   * // price; NBA pregame, 2-3 legs), in a separate `estimates` list:
+   * const est = await client.priceSgp("basketball_nba", 1003948, legs, "all", { includeEstimates: true });
    */
   priceSgp(
     sportKey: string,
     eventId: number | string,
     legs: SgpLegInput[],
     bookmaker: "all",
+    options?: SgpOptions,
   ): Promise<SgpMultiQuoteResponse>;
   priceSgp(
     sportKey: string,
     eventId: number | string,
     legs: SgpLegInput[],
     bookmaker: `${string},${string}`,
+    options?: SgpOptions,
   ): Promise<SgpMultiQuoteResponse>;
   priceSgp(
     sportKey: string,
     eventId: number | string,
     legs: SgpLegInput[],
     bookmaker?: string,
+    options?: SgpOptions,
   ): Promise<SgpQuoteResponse>;
   priceSgp(
     sportKey: string,
     eventId: number | string,
     legs: SgpLegInput[],
     bookmaker = "fanduel",
+    options: SgpOptions = {},
   ): Promise<SgpQuoteResponse | SgpMultiQuoteResponse> {
     return this._request<SgpQuoteResponse | SgpMultiQuoteResponse>(
       "POST",
       `/sports/${encodeURIComponent(sportKey)}/events/${encodeURIComponent(String(eventId))}/sgp`,
-      { body: { bookmaker, legs } },
+      {
+        body: {
+          bookmaker,
+          legs,
+          ...(options.includeEstimates ? { include_estimates: true } : {}),
+        },
+      },
     );
   }
 

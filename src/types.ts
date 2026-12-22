@@ -1970,6 +1970,30 @@ export interface SgpBookError {
   detail: unknown;
 }
 
+/** Extra options for `priceSgp`. */
+export interface SgpOptions {
+  /** Add `estimates` (needs "all" or a comma list with draftkings). */
+  includeEstimates?: boolean;
+}
+
+/**
+ * PropLine's own ESTIMATE of a book's parlay price, NOT a price the book
+ * quoted. `sgp_price` is null when there is none, and `reason` says why.
+ */
+export interface SgpEstimate {
+  bookmaker: string;
+  bookmaker_title: string;
+  is_estimate: true;
+  sgp_price: number | null;
+  sgp_price_decimal: number | null;
+  independent_price: number | null;
+  independent_price_decimal: number | null;
+  correlation_factor: number | null;
+  books_used: string[];
+  estimated_at: string | null;
+  reason: string | null;
+}
+
 /**
  * `priceSgp(..., "all")`: every supported book quoted on the same legs.
  * `best_bookmaker` is the quoted book paying the most — on identical legs,
@@ -1986,6 +2010,8 @@ export interface SgpMultiQuoteResponse {
   quotes: SgpQuoteResponse[];
   errors: SgpBookError[];
   best_bookmaker: string | null;
+  /** Only with `includeEstimates`. Never counted in best_bookmaker. */
+  estimates?: SgpEstimate[];
   redacted?: boolean;
   upgrade_url?: string | null;
 }

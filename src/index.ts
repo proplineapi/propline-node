@@ -85,6 +85,8 @@ export type {
   ParlayPriceResponse,
   IdLookupResponse,
   SgpLegInput,
+  SgpOptions,
+  SgpEstimate,
   SgpLegQuote,
   SgpQuoteResponse,
   SgpMultiQuoteResponse,
@@ -248,4 +250,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.94.0";
+export const VERSION = "0.95.0";
