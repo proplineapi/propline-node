@@ -2507,6 +2507,66 @@ export interface TeamsResponse {
   teams: TeamRow[];
 }
 
+export interface StandingsRow {
+  team: string;
+  team_key: string | null;
+  team_id: string | null;
+  abbreviation: string | null;
+  conference: string | null;
+  division: string | null;
+  rank: number | null;
+  playoff_seed: number | null;
+  games_played: number;
+  wins: number;
+  losses: number;
+  ties: number | null;
+  overtime_losses: number | null;
+  points: number | null;
+  win_pct: number | null;
+  games_behind: number | null;
+  points_for: number | null;
+  points_against: number | null;
+  point_differential: number | null;
+  streak: string | null;
+  home_record: string | null;
+  road_record: string | null;
+  conference_record: string | null;
+  division_record: string | null;
+  last_ten: string | null;
+}
+
+export interface StandingsResponse {
+  sport: string;
+  season: string | null;
+  updated_at: string;
+  count: number;
+  teams: StandingsRow[];
+}
+
+export interface PlayerSeasonSplit {
+  games: number;
+  averages: Record<string, number>;
+  rates: Record<string, number>;
+}
+
+export interface PlayerSeasonStatsResponse {
+  player_name: string;
+  player_id: string | null;
+  sport_key: string;
+  season: string | null;
+  season_type: string;
+  opponent: string | null;
+  teams: string[];
+  games: number;
+  averages: Record<string, number>;
+  totals: Record<string, number>;
+  /** Real season rates from summed parts: fg_pct, ops, era, ... */
+  rates: Record<string, number>;
+  /** Only the stats recorded in fewer games than `games`. */
+  stat_games: Record<string, number>;
+  splits: Partial<Record<"home" | "away" | "last_5" | "last_10", PlayerSeasonSplit>>;
+}
+
 export interface PlayerIdsResponse {
   sport: string;
   count: number;

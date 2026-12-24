@@ -927,6 +927,13 @@ const main = await client.getPlayerHistory("baseball_mlb", "mlb:677951", {
 
 ```ts
 // Every raw box-score stat, per game, in one call.
+// Season averages, totals, real rates and home / away / last-5 / last-10 splits
+const season = await client.getPlayerSeasonStats("baseball_mlb", "Aaron Judge");
+console.log(season.games, season.rates.ops);
+
+// League standings
+const table = await client.getStandings("football_nfl");
+
 const log = await client.getPlayerGames("baseball_mlb", "Aaron Judge", { limit: 10 });
 for (const g of log.games) {
   const where = g.is_home ? "vs" : "@";

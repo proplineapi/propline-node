@@ -3,6 +3,8 @@ import { writeFile } from "node:fs/promises";
 
 import type {
   TeamsResponse,
+  StandingsResponse,
+  PlayerSeasonStatsResponse,
   ClvBetInput,
   ClvGradeResponse,
   SettleBetInput,
@@ -367,6 +369,22 @@ export interface GetScoresOptions {
 export interface GetTeamsOptions {
   /** Name or key fragment, case-insensitive. */
   search?: string;
+}
+
+export interface GetStandingsOptions {
+  /** "2026" or "2026-27". Omit for the current season. */
+  season?: string;
+}
+
+export interface GetPlayerSeasonStatsOptions {
+  /** "2026" or "2026-27". Omit for the latest season played. */
+  season?: string;
+  /** Default "regular". */
+  seasonType?: "preseason" | "regular" | "play_in" | "postseason";
+  /** Only games against this team (name or abbreviation). */
+  opponent?: string;
+  /** Only the most recent N games (max 100). */
+  last?: number;
 }
 
 export interface GetMlbGrandSalamiOptions {
@@ -1111,6 +1129,41 @@ export class PropLine {
     return this._request<TeamsResponse>(
       "GET",
       `/sports/${encodeURIComponent(sport)}/teams`,
+      { params }
+    );
+  }
+
+  /**
+   * League standings (free tier): record, seed, points for / against, home
+   * and road records and streak per team.
+   */
+  getStandings(sport: string, options: GetStandingsOptions = {}): Promise<StandingsResponse> {
+    const params: Record<string, string> = {};
+    if (options.season) params.season = options.season;
+    return this._request<StandingsResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/standings`,
+      { params }
+    );
+  }
+
+  /**
+   * One player's season (free tier): averages, totals, real season rates and
+   * home / away / last-5 / last-10 splits. Pass a name or a player_id.
+   */
+  getPlayerSeasonStats(
+    sport: string,
+    playerName: string,
+    options: GetPlayerSeasonStatsOptions = {}
+  ): Promise<PlayerSeasonStatsResponse> {
+    const params: Record<string, string> = {};
+    if (options.season) params.season = options.season;
+    if (options.seasonType) params.season_type = options.seasonType;
+    if (options.opponent) params.opponent = options.opponent;
+    if (options.last) params.last = String(options.last);
+    return this._request<PlayerSeasonStatsResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/players/${encodeURIComponent(playerName)}/season-stats`,
       { params }
     );
   }

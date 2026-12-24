@@ -32,6 +32,8 @@ export type {
   PeriodFilter,
   GetScoresOptions,
   GetTeamsOptions,
+  GetStandingsOptions,
+  GetPlayerSeasonStatsOptions,
   GetDfsPayoutsOptions,
   GetMlbGrandSalamiOptions,
   GetNhlDailyGoalsTotalOptions,
@@ -160,6 +162,10 @@ export type {
   PlayerIdsResponse,
   TeamRow,
   TeamsResponse,
+  StandingsRow,
+  StandingsResponse,
+  PlayerSeasonSplit,
+  PlayerSeasonStatsResponse,
   NbaPlaysResponse,
   NhlPlaysResponse,
   FootballPlaysResponse,
@@ -253,4 +259,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.96.0";
+export const VERSION = "0.97.0";
