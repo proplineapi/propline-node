@@ -867,6 +867,10 @@ const q = await client.priceSgp("baseball_mlb", 150791, [
   { market: "batter_1plus_hits", name: "Freddie Freeman", description: "Freddie Freeman" },
 ]);
 console.log(q.quoted, q.sgp_price, q.independent_price, q.correlation_factor);
+
+// DraftKings' own ready-made parlays for a game, with its real prices (pregame)
+const { parlays } = await client.getQuickSgps("basketball_nba", 139523);
+for (const p of parlays) console.log(p.sgp_price, p.legs.map((l) => l.label));
 // true 592 322 1.6387
 ```
 

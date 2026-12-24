@@ -18,6 +18,7 @@ import type {
   IdLookupResponse,
   SgpLegInput,
   SgpOptions,
+  QuickSgpsResponse,
   SgpQuoteResponse,
   SgpMultiQuoteResponse,
   Sport,
@@ -2625,6 +2626,26 @@ export class PropLine {
           ...(options.includeEstimates ? { include_estimates: true } : {}),
         },
       },
+    );
+  }
+
+  /**
+   * DraftKings' own ready-made same-game parlays for a game, with its real
+   * prices. Pregame only. Hobby+ gets prices, free gets null.
+   *
+   * @example
+   * ```ts
+   * const { parlays } = await client.getQuickSgps("basketball_nba", 139523);
+   * for (const p of parlays) console.log(p.sgp_price, p.legs.map((l) => l.label));
+   * ```
+   */
+  async getQuickSgps(
+    sportKey: string,
+    eventId: number | string,
+  ): Promise<QuickSgpsResponse> {
+    return this._request<QuickSgpsResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sportKey)}/events/${encodeURIComponent(String(eventId))}/sgp/quick`,
     );
   }
 

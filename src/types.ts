@@ -1959,6 +1959,49 @@ export interface SgpQuoteResponse {
   upgrade_url?: string | null;
 }
 
+/** One leg of a DraftKings Quick SGP. */
+export interface QuickSgpLeg {
+  /** DraftKings' own wording. */
+  label: string;
+  /** Null (with the fields below) when we do not carry the leg. */
+  market: string | null;
+  name: string | null;
+  description: string | null;
+  point: number | null;
+  period: string | null;
+  team: string | null;
+  book_outcome_id: string;
+  price: number | null;
+}
+
+/** A ready-made parlay DraftKings shows, at DraftKings' price. */
+export interface QuickSgp {
+  legs: QuickSgpLeg[];
+  sgp_price: number | null;
+  sgp_price_decimal: number | null;
+  independent_price: number | null;
+  independent_price_decimal: number | null;
+  correlation_factor: number | null;
+}
+
+export interface QuickSgpsResponse {
+  id: string;
+  sport_key: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string | null;
+  bookmaker: string;
+  bookmaker_title: string;
+  priced_at: string | null;
+  count: number;
+  /** Shortest price first. */
+  parlays: QuickSgp[];
+  /** Why there are none, when there are none. */
+  reason: string | null;
+  redacted: boolean;
+  upgrade_url: string | null;
+}
+
 /** One book that could not quote the slip under `bookmaker: "all"`. */
 export interface SgpBookError {
   bookmaker: string;
