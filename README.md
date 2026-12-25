@@ -485,6 +485,8 @@ dressed roster, starting goalie), plus every change with a timestamp
 
 ```ts
 const r = await client.getLineups("basketball_nba", { team: "BOS" });
+// A past game day's final rosters (NBA from 2023-10-24)
+const old = await client.getLineups("basketball_nba", { date: "2024-01-10" });
 for (const g of r.games)
   for (const t of g.teams)
     console.log(t.team_abbr, t.status, t.players.filter((p) => p.role === "starter").map((p) => p.player_name));

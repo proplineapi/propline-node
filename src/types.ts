@@ -2244,8 +2244,8 @@ export interface LineupPlayer {
   position: string | null;
   role: LineupRole;
   status: LineupStatus;
-  /** When we first saw this role and status. */
-  since: string;
+  /** When we first saw this role and status. Null on NBA games before 2026-11-22. */
+  since: string | null;
 }
 
 export interface LineupTeam {
@@ -2278,7 +2278,10 @@ export interface LineupsResponse {
 export interface LineupsOptions {
   /** Team name or abbreviation, e.g. "BOS". */
   team?: string;
+  /** One game, past or current. */
   eventId?: number;
+  /** A past game date, YYYY-MM-DD (US-Eastern). NBA goes back to 2023-10-24. */
+  date?: string;
 }
 
 export interface PlayerIdsOptions {

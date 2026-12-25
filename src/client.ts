@@ -1418,6 +1418,7 @@ export class PropLine {
     const params: Record<string, string> = {};
     if (options.team) params.team = options.team;
     if (options.eventId !== undefined) params.event_id = String(options.eventId);
+    if (options.date) params.date = options.date;
     return this._request<LineupsResponse>(
       "GET",
       `/sports/${encodeURIComponent(sport)}/lineups`,
