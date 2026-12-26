@@ -495,7 +495,7 @@ const h = await client.getLineupHistory("basketball_nba", { days: 1 });
 for (const c of h.changes) console.log(c.changed_at, c.player_name, c.old_role, "->", c.new_role);
 ```
 
-### Play-by-play: NBA, NHL, NFL, college football (free)
+### Play-by-play: NBA, NHL, MLB, NFL, college football (free)
 
 Every play of one NBA game (2019-20 season on): period, clock, player ids,
 shots with assist and blocker, fouls, free throws, substitutions, starters,
@@ -515,6 +515,12 @@ console.log(goal?.player_id, goal?.strength, goal?.on_ice);
 // NFL / college football: every player on each play, with a role
 const f = await client.getFootballPlays(893830, "football_nfl");
 for (const p of f.plays.slice(0, 5)) console.log(p.clock, p.type, p.participants.map((x) => `${x.role}:${x.name}`));
+
+// MLB: every plate appearance, and every pitch with its real time
+const m = await client.getMlbPlays(208703);
+for (const p of m.plays.slice(0, 3))
+  for (const e of p.events)
+    if (e.type === "pitch") console.log(p.player_name, e.wall_time, e.pitch_name, e.start_speed, e.description);
 ```
 
 ### Injury reports (free)

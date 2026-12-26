@@ -2497,6 +2497,112 @@ export interface FootballPlaysResponse {
   plays: FootballPlay[];
 }
 
+/** One thing inside an at-bat: a pitch, pickoff, steal, mound visit, substitution... */
+export interface MlbPlayEvent {
+  index: number;
+  id: string | null;
+  type: string | null;
+  wall_time: string | null;
+  end_time: string | null;
+  description: string | null;
+  balls: number | null;
+  strikes: number | null;
+  outs: number | null;
+  player_id?: string;
+  score_home?: number | null;
+  score_away?: number | null;
+  scoring_play?: boolean;
+  pitch_number?: number | null;
+  call_code?: string | null;
+  pitch_type?: string | null;
+  pitch_name?: string | null;
+  start_speed?: number | null;
+  end_speed?: number | null;
+  spin_rate?: number | null;
+  zone?: number | null;
+  plate_x?: number | null;
+  plate_z?: number | null;
+  is_strike?: boolean;
+  is_ball?: boolean;
+  in_play?: boolean;
+  hit?: {
+    launch_speed: number | null;
+    launch_angle: number | null;
+    distance: number | null;
+    trajectory: string | null;
+    location: string | null;
+    x: number | null;
+    y: number | null;
+  };
+}
+
+/** One plate appearance. `period` is the inning. */
+export interface MlbPlay {
+  id: number;
+  order: number;
+  period: number;
+  half: "top" | "bottom";
+  wall_time: string | null;
+  end_time: string | null;
+  type: string | null;
+  event: string | null;
+  description: string | null;
+  complete: boolean;
+  team: "home" | "away";
+  player_id: string | null;
+  player_name: string | null;
+  pitcher_id: string | null;
+  pitcher_name: string | null;
+  bat_side: string | null;
+  pitch_hand: string | null;
+  balls: number | null;
+  strikes: number | null;
+  outs: number | null;
+  rbi: number | null;
+  scoring_play: boolean;
+  score_home: number | null;
+  score_away: number | null;
+  bases: { first: string | null; second: string | null; third: string | null };
+  runners: {
+    player_id: string | null;
+    start: string | null;
+    end: string | null;
+    is_out: boolean;
+    out_base: string | null;
+    scored: boolean;
+    rbi: boolean;
+    earned: boolean;
+    type: string | null;
+    event_index: number | null;
+  }[];
+  events: MlbPlayEvent[];
+}
+
+export interface MlbPlaysResponse {
+  event_id: string;
+  sport_key: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  final: boolean;
+  fetched_at: string;
+  mlb_game_pk: number;
+  game_state: string | null;
+  periods: number;
+  players: {
+    player_id: string;
+    mlb_player_id: number;
+    name: string | null;
+    team: "home" | "away";
+    team_abbr: string | null;
+    jersey: string | null;
+    position: string | null;
+    batting_order: number | null;
+    starter: boolean;
+  }[];
+  plays: MlbPlay[];
+}
+
 export interface TeamRow {
   team_key: string;
   name: string;

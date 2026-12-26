@@ -55,6 +55,7 @@ import type {
   NbaPlaysResponse,
   NhlPlaysResponse,
   FootballPlaysResponse,
+  MlbPlaysResponse,
   LineupsOptions,
   LineupHistory,
   LineupHistoryOptions,
@@ -1379,6 +1380,19 @@ export class PropLine {
     return this._request<FootballPlaysResponse>(
       "GET",
       `/sports/${sport}/events/${encodeURIComponent(String(eventId))}/plays`
+    );
+  }
+
+  /**
+   * MLB play-by-play for one game (free tier): one play per plate appearance
+   * with batter and pitcher ids (`mlb:{id}`), bases, runners and score, and
+   * `events`: every pitch with its real start and end time, type, speed and
+   * hit data.
+   */
+  getMlbPlays(eventId: number | string): Promise<MlbPlaysResponse> {
+    return this._request<MlbPlaysResponse>(
+      "GET",
+      `/sports/baseball_mlb/events/${encodeURIComponent(String(eventId))}/plays`
     );
   }
 
