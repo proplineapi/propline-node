@@ -721,6 +721,20 @@ const res = await client.priceParlay([
 console.log(res.fair_price, res.offered_ev_pct, res.books.slice(0, 3));
 ```
 
+### Quote a whole ticket, SGP+ (Hobby+)
+
+A sportsbook's own price for one ticket that mixes same-game groups and picks
+from other games. FanDuel and Novig.
+
+```ts
+const res = await client.quoteParlay([
+  { sport_key: "basketball_nba", event_id: 1026628, market: "h2h", name: "Charlotte Hornets" },
+  { sport_key: "basketball_nba", event_id: 1026628, market: "totals", name: "Over", point: 193.5 },
+  { sport_key: "basketball_nba", event_id: 1026629, market: "h2h", name: "Brooklyn Nets" },
+], "all");
+for (const q of res.quotes) console.log(q.bookmaker, q.quoted, q.price, q.priced_at);
+```
+
 ### Find an event by another id (free)
 
 ```ts

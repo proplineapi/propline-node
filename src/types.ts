@@ -2759,6 +2759,66 @@ export interface ParlayPriceResponse {
   upgrade_url?: string | null;
 }
 
+/** One leg of `quoteParlay`: which game, then the leg as `priceSgp` takes it. */
+export interface TicketLegInput extends SgpLegInput {
+  sport_key: string;
+  /** Legs that share one are a same-game group. */
+  event_id: number | string;
+}
+
+export interface TicketLegQuote extends SgpLegQuote {
+  sport_key: string;
+  event_id: string;
+}
+
+/** One book's own answer for the whole ticket. */
+export interface TicketQuote {
+  bookmaker: string;
+  bookmaker_title: string;
+  /** False: the book will not take this ticket. Null on the free tier. */
+  quoted: boolean | null;
+  price: number | null;
+  price_decimal: number | null;
+  source: "book_quote";
+  /** The single-leg prices multiplied, for comparison. */
+  independent_price: number | null;
+  independent_price_decimal: number | null;
+  /** When the book answered (UTC). */
+  priced_at: string | null;
+  age_seconds: number | null;
+  /** True when this is a stored answer (the same ticket is shared for 15s). */
+  cached: boolean | null;
+  /** The book's own expiry. Only Novig sends one. */
+  expires_at: string | null;
+  legs: TicketLegQuote[];
+}
+
+export interface ParlayQuoteOptions {
+  /** Oldest stored quote you accept, 2-15 seconds. */
+  maxQuoteAge?: number;
+}
+
+export interface ParlayQuoteResponse {
+  /** The book, or "all". */
+  bookmaker: string;
+  events: {
+    event_id: string;
+    sport_key: string;
+    home_team: string;
+    away_team: string;
+    commence_time: string;
+    /** Positions in the legs you sent. */
+    legs: number[];
+  }[];
+  /** The events with two or more legs. */
+  same_game_groups: { event_id: string; legs: number[] }[];
+  quotes: TicketQuote[];
+  errors: SgpBookError[];
+  best_bookmaker: string | null;
+  redacted: boolean;
+  upgrade_url?: string | null;
+}
+
 export interface IdLookupResponse {
   events: Array<EventIds & {
     query: string;

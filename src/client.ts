@@ -17,6 +17,9 @@ import type {
   BetSlipLink,
   ParlayLegInput,
   ParlayPriceResponse,
+  TicketLegInput,
+  ParlayQuoteOptions,
+  ParlayQuoteResponse,
   IdLookupResponse,
   SgpLegInput,
   SgpOptions,
@@ -2608,6 +2611,33 @@ export class PropLine {
   ): Promise<ParlayPriceResponse> {
     return this._request<ParlayPriceResponse>("POST", "/parlay/price", {
       body: { legs, price: options.price, devig: options.devig },
+    });
+  }
+
+  /**
+   * A sportsbook's own price for one whole ticket (SGP+): same-game groups
+   * and picks from other games together, any sports. The book's answer for
+   * that exact ticket, never prices multiplied by PropLine (`priceParlay`
+   * does that). 2-15 legs from up to 10 events; legs that share an event are
+   * a same-game group. `bookmaker` is "fanduel", "novig" or "all". The same
+   * ticket is shared for 15 seconds. Hobby+; free sees the matched legs with
+   * prices null.
+   *
+   * @example
+   * const res = await client.quoteParlay([
+   *   { sport_key: "basketball_nba", event_id: 1026628, market: "h2h", name: "Charlotte Hornets" },
+   *   { sport_key: "basketball_nba", event_id: 1026628, market: "totals", name: "Over", point: 193.5 },
+   *   { sport_key: "basketball_nba", event_id: 1026629, market: "h2h", name: "Brooklyn Nets" },
+   * ], "all");
+   * console.log(res.best_bookmaker, res.quotes.map((q) => [q.bookmaker, q.price]));
+   */
+  quoteParlay(
+    legs: TicketLegInput[],
+    bookmaker = "fanduel",
+    options: ParlayQuoteOptions = {},
+  ): Promise<ParlayQuoteResponse> {
+    return this._request<ParlayQuoteResponse>("POST", "/parlay/quote", {
+      body: { bookmaker, legs, max_quote_age: options.maxQuoteAge },
     });
   }
 
