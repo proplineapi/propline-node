@@ -59,6 +59,8 @@ import type {
   NhlPlaysResponse,
   FootballPlaysResponse,
   MlbPlaysResponse,
+  EuroleaguePlaysResponse,
+  SoccerPlaysResponse,
   LineupsOptions,
   LineupHistory,
   LineupHistoryOptions,
@@ -1383,6 +1385,33 @@ export class PropLine {
     return this._request<FootballPlaysResponse>(
       "GET",
       `/sports/${sport}/events/${encodeURIComponent(String(eventId))}/plays`
+    );
+  }
+
+  /**
+   * EuroLeague or EuroCup play-by-play for one game (free tier): every play
+   * with `euroleague:{code}` player ids, clock, score, shots with court x/y,
+   * the starters and `on_court`.
+   */
+  getEuroleaguePlays(
+    eventId: number | string,
+    sport: "basketball_euroleague" | "basketball_eurocup" = "basketball_euroleague"
+  ): Promise<EuroleaguePlaysResponse> {
+    return this._request<EuroleaguePlaysResponse>(
+      "GET",
+      `/sports/${sport}/events/${encodeURIComponent(String(eventId))}/plays`
+    );
+  }
+
+  /**
+   * Timed events of one soccer match (free tier): goals, shots with pitch
+   * position, fouls, corners, offsides, cards and substitutions, each with
+   * the match clock, its UTC time and `participants` (id + role).
+   */
+  getSoccerPlays(eventId: number | string, sport: string): Promise<SoccerPlaysResponse> {
+    return this._request<SoccerPlaysResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/events/${encodeURIComponent(String(eventId))}/plays`
     );
   }
 

@@ -175,6 +175,10 @@ export type {
   NhlPlaysResponse,
   FootballPlaysResponse,
   MlbPlaysResponse,
+  EuroleaguePlay,
+  EuroleaguePlaysResponse,
+  SoccerMatchEvent,
+  SoccerPlaysResponse,
   MlbPlay,
   MlbPlayEvent,
   FootballPlay,
@@ -267,4 +271,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.100.0";
+export const VERSION = "0.101.0";

@@ -2375,6 +2375,111 @@ export interface NbaPlaysResponse {
   plays: NbaPlay[];
 }
 
+export interface EuroleaguePlay {
+  id: number | null;
+  order: number;
+  period: number;
+  period_type: "regular" | "overtime";
+  clock: string | null;
+  clock_seconds: number | null;
+  elapsed_seconds: number | null;
+  /** The league gives real time for shots only. */
+  wall_time: string | null;
+  type: string;
+  sub_type: string | null;
+  source_type: string | null;
+  team: "home" | "away" | null;
+  team_code: string | null;
+  player_id: string | null;
+  player_name: string | null;
+  score_home: number;
+  score_away: number;
+  description: string | null;
+  shot_result?: "made" | "missed";
+  points?: number;
+  x?: number | null;
+  y?: number | null;
+  zone?: string | null;
+  fast_break?: boolean;
+  second_chance?: boolean;
+  off_turnover?: boolean;
+  assist_player_id?: string;
+  shot_play_id?: number | null;
+  on_court: { home: string[]; away: string[] };
+}
+
+export interface EuroleaguePlaysResponse {
+  event_id: string;
+  sport_key: string;
+  euroleague_game_code: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  final: boolean;
+  fetched_at: string;
+  periods: number;
+  starters: { home: string[]; away: string[] };
+  players: {
+    player_id: string;
+    euroleague_person_code: string;
+    name: string;
+    team: "home" | "away";
+    team_code: string;
+    jersey: string | null;
+    starter: boolean;
+    played: boolean;
+  }[];
+  on_court_verified: boolean;
+  on_court_mismatches: number;
+  plays: EuroleaguePlay[];
+}
+
+export interface SoccerMatchEvent {
+  id: string | null;
+  order: number | null;
+  period: number | null;
+  clock: string | null;
+  clock_seconds: number | null;
+  wall_time: string | null;
+  type: string | null;
+  type_text: string | null;
+  team: "home" | "away" | null;
+  player_id: string | null;
+  player_name: string | null;
+  participants: { player_id: string | null; role: string | null; name: string }[];
+  description: string | null;
+  scoring_play?: boolean;
+  x?: number;
+  y?: number;
+  end_x?: number;
+  end_y?: number;
+  goal_y?: number;
+}
+
+export interface SoccerPlaysResponse {
+  event_id: string;
+  sport_key: string;
+  espn_event_id: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  final: boolean;
+  fetched_at: string;
+  /** `key_events`: ESPN lists only goals, cards and substitutions here. */
+  detail: "full" | "key_events";
+  periods: number;
+  players: {
+    player_id: string;
+    espn_athlete_id: number;
+    name: string;
+    team: "home" | "away";
+    jersey: string | null;
+    position: string | null;
+    starter: boolean;
+  }[];
+  plays: SoccerMatchEvent[];
+}
+
 export interface NhlPlayPlayer {
   player_id: string;
   nhl_player_id: number;

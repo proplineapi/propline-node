@@ -521,6 +521,13 @@ const m = await client.getMlbPlays(208703);
 for (const p of m.plays.slice(0, 3))
   for (const e of p.events)
     if (e.type === "pitch") console.log(p.player_name, e.wall_time, e.pitch_name, e.start_speed, e.description);
+
+// EuroLeague / EuroCup: same shape as NBA
+const eu = await client.getEuroleaguePlays(1031844);
+
+// Soccer: goals, shots, fouls, corners, cards, substitutions with UTC time
+const match = await client.getSoccerPlays(eventId, "soccer_epl");
+const goals = match.plays.filter((p) => p.scoring_play);
 ```
 
 ### Injury reports (free)
