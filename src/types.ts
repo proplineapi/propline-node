@@ -199,6 +199,8 @@ export interface Outcome {
    * on a game in progress. Only with `includeDecided: true`.
    */
   decided?: "won" | "lost" | null;
+  /** How much has traded on this outcome's contract. Only with `includeVolume: true`. */
+  traded_volume?: number | null;
   /**
    * PrizePicks' own direction flag for this pick (`"over"`,
    * `"under_or_over"`). Only present when the request passed
@@ -293,6 +295,8 @@ export interface Market {
    * is alternate. h2h, yes/no props and outrights are main.
    */
   line_type?: LineType;
+  /** How much has traded on this market so far, each contract counted once. Only with `includeVolume: true`. */
+  traded_volume?: number;
   outcomes: Outcome[];
   [k: string]: unknown;
 }
@@ -304,6 +308,10 @@ export interface Bookmaker {
   title: string;
   /** The fee rule behind `price_after_fees`. Only with `includeFees: true`. */
   fee_rule?: string;
+  /** What `traded_volume` counts at this book. Only with `includeVolume: true`. */
+  traded_volume_unit?: "usd" | "contracts";
+  /** When we read `traded_volume`. Only with `includeVolume: true`. */
+  traded_volume_at?: string;
   /**
    * Public event-page URL at this book. Only set when the request
    * passed `includeLinks: true` and the book has a verified URL

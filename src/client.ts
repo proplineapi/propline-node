@@ -273,6 +273,13 @@ export interface GetOddsOptions {
    */
   includeDecided?: boolean;
   /**
+   * When true, Kalshi, Polymarket and Novig markets carry `traded_volume`:
+   * how much has traded so far, not what you can bet now (that is
+   * `liquidity`). The bookmaker block carries `traded_volume_unit` and
+   * `traded_volume_at`. PropLine-specific (`includeVolume=true`).
+   */
+  includeVolume?: boolean;
+  /**
    * When true, PrizePicks projections marked over-only also return their
    * Under leg, and every PrizePicks outcome carries `allowed_wager_types`
    * (`"over"` or `"under_or_over"`, PrizePicks' own value). By default the
@@ -989,6 +996,7 @@ export class PropLine {
     if (options.includeRestricted) params.includeRestricted = "true";
     if (options.includeFees) params.includeFees = "true";
     if (options.includeDecided) params.includeDecided = "true";
+    if (options.includeVolume) params.includeVolume = "true";
     const sp = encodeURIComponent(sport);
     if (options.eventId !== undefined) {
       return this._request<OddsResponse>(
