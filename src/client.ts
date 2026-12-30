@@ -280,6 +280,13 @@ export interface GetOddsOptions {
    */
   includeVolume?: boolean;
   /**
+   * Keep only these line types: `"main"`, `"alternate"`, `"milestone"`.
+   * `lineType: "main"` leaves out alternate spreads, totals and team totals
+   * and N+ rungs, which are most of a full board. PropLine-specific
+   * (`line_type=`).
+   */
+  lineType?: string | string[];
+  /**
    * When true, PrizePicks projections marked over-only also return their
    * Under leg, and every PrizePicks outcome carries `allowed_wager_types`
    * (`"over"` or `"under_or_over"`, PrizePicks' own value). By default the
@@ -997,6 +1004,11 @@ export class PropLine {
     if (options.includeFees) params.includeFees = "true";
     if (options.includeDecided) params.includeDecided = "true";
     if (options.includeVolume) params.includeVolume = "true";
+    if (options.lineType?.length) {
+      params.line_type = Array.isArray(options.lineType)
+        ? options.lineType.join(",")
+        : options.lineType;
+    }
     const sp = encodeURIComponent(sport);
     if (options.eventId !== undefined) {
       return this._request<OddsResponse>(
