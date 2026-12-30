@@ -1491,6 +1491,106 @@ export interface EventProjectionsResponse {
   [k: string]: unknown;
 }
 
+export interface WinProbabilityRow {
+  id: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  status: string | null;
+  live: boolean;
+  home_score: number | null;
+  away_score: number | null;
+  period: string | null;
+  /** Null when fewer than three books have a fresh price, or on the free tier. */
+  home_win_prob: number | null;
+  away_win_prob: number | null;
+  /** Filled where the moneyline has a draw (soccer). */
+  draw_prob: number | null;
+  /** The lowest and highest single book behind home_win_prob. */
+  home_win_prob_low: number | null;
+  home_win_prob_high: number | null;
+  books: string[];
+  updated_at: string | null;
+  [k: string]: unknown;
+}
+
+export interface SportWinProbabilityResponse {
+  sport_key: string;
+  method: string;
+  events: WinProbabilityRow[];
+  redacted: boolean;
+  upgrade_url: string | null;
+  [k: string]: unknown;
+}
+
+export interface EventWinProbabilityResponse extends WinProbabilityRow {
+  sport_key: string;
+  method: string;
+  redacted: boolean;
+  upgrade_url: string | null;
+}
+
+export interface WinProbabilityPoint {
+  at: string;
+  in_play: boolean;
+  home_win_prob: number;
+  away_win_prob: number;
+  draw_prob: number | null;
+  /** How many books are behind this point. */
+  books: number;
+}
+
+export interface WinProbabilityHistoryResponse {
+  id: string;
+  sport_key: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  status: string | null;
+  home_score: number | null;
+  away_score: number | null;
+  /** Set once the game is final. */
+  winner: "home" | "away" | "draw" | null;
+  method: string;
+  interval: string;
+  points: WinProbabilityPoint[];
+  redacted: boolean;
+  upgrade_url: string | null;
+  [k: string]: unknown;
+}
+
+export interface PropFact {
+  /** Ready to print. */
+  text: string;
+  player: string;
+  player_id: string | null;
+  market: string;
+  type: "recent" | "home" | "away" | "opponent" | "streak";
+  side: "Over" | "Under";
+  line: number;
+  hits: number;
+  games: number;
+  hit_rate: number;
+  average: number;
+  best_price: number;
+  best_book: string;
+  books_at_line: number;
+  [k: string]: unknown;
+}
+
+export interface EventFactsResponse {
+  sport_key: string;
+  id: string;
+  home_team: string;
+  away_team: string;
+  commence_time: string;
+  facts: PropFact[];
+  total: number;
+  redacted: boolean;
+  upgrade_url: string | null;
+  [k: string]: unknown;
+}
+
 export interface EventEvCalcResponse {
   market: string;
   name: string;

@@ -82,6 +82,10 @@ import type {
   PlayerTrends,
   EventEvResponse,
   EventProjectionsResponse,
+  SportWinProbabilityResponse,
+  EventWinProbabilityResponse,
+  WinProbabilityHistoryResponse,
+  EventFactsResponse,
   EventEvCalcResponse,
   EventBestLineResponse,
   ParlayLinkResponse,
@@ -474,6 +478,23 @@ export interface GetPlayerTrendsOptions {
    * cross-book behavior. Flavor tagging began 2026-06-16.
    */
   dfsOddsType?: "standard" | "goblin" | "demon";
+}
+
+export interface GetWinProbabilityHistoryOptions {
+  /** Hours before the start to include (0-168, default 24). */
+  pregameHours?: number;
+  /** Time between in-play points (default "1m"). */
+  interval?: "30s" | "1m" | "5m" | "15m" | "30m" | "1h";
+}
+
+export interface GetEventFactsOptions {
+  /** Optional market-key filter (comma-separated string or array). */
+  markets?: string | string[];
+  /** A player's name or player_id. */
+  player?: string;
+  limit?: number;
+  /** Most facts for one player (default 3). */
+  perPlayer?: number;
 }
 
 export interface GetEventProjectionsOptions {
@@ -1918,6 +1939,75 @@ export class PropLine {
     return this._request<FuturesEvent[]>(
       "GET",
       `/sports/${encodeURIComponent(sport)}/futures`,
+      { params }
+    );
+  }
+
+  /**
+   * Each team's chance to win for every listed game of a sport (Hobby+).
+   * The betting market's number: the median of 3+ sportsbooks' moneylines
+   * with the margin removed. Null when fewer than three have a fresh price.
+   */
+  getWinProbability(sport: string): Promise<SportWinProbabilityResponse> {
+    return this._request<SportWinProbabilityResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/win-probability`
+    );
+  }
+
+  /** Win probability for one game, before and during it (Hobby+). */
+  getEventWinProbability(
+    sport: string,
+    eventId: number | string
+  ): Promise<EventWinProbabilityResponse> {
+    return this._request<EventWinProbabilityResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/events/${encodeURIComponent(String(eventId))}/win-probability`
+    );
+  }
+
+  /** Win probability over time for one game, for a chart (Hobby+). */
+  getEventWinProbabilityHistory(
+    sport: string,
+    eventId: number | string,
+    options: GetWinProbabilityHistoryOptions = {}
+  ): Promise<WinProbabilityHistoryResponse> {
+    const params: Record<string, string | undefined> = {};
+    if (options.pregameHours !== undefined) {
+      params.pregame_hours = String(options.pregameHours);
+    }
+    if (options.interval) params.interval = options.interval;
+    return this._request<WinProbabilityHistoryResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/events/${encodeURIComponent(String(eventId))}/win-probability/history`,
+      { params }
+    );
+  }
+
+  /**
+   * Printable facts about a game's player props (Hobby+; free gets 3):
+   * today's main line against the player's own box scores. Facts describe
+   * the past; the price already reflects them.
+   */
+  getEventFacts(
+    sport: string,
+    eventId: number | string,
+    options: GetEventFactsOptions = {}
+  ): Promise<EventFactsResponse> {
+    const params: Record<string, string | undefined> = {};
+    if (options.markets) {
+      params.markets = Array.isArray(options.markets)
+        ? options.markets.join(",")
+        : options.markets;
+    }
+    if (options.player) params.player = options.player;
+    if (options.limit !== undefined) params.limit = String(options.limit);
+    if (options.perPlayer !== undefined) {
+      params.per_player = String(options.perPlayer);
+    }
+    return this._request<EventFactsResponse>(
+      "GET",
+      `/sports/${encodeURIComponent(sport)}/events/${encodeURIComponent(String(eventId))}/facts`,
       { params }
     );
   }

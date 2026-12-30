@@ -45,6 +45,8 @@ export type {
   GetPlayerTrendsOptions,
   GetEventEvOptions,
   GetEventProjectionsOptions,
+  GetWinProbabilityHistoryOptions,
+  GetEventFactsOptions,
   GetEventBestLineOptions,
   CalcEventEvOptions,
   ExportResolvedPropsOptions,
@@ -239,6 +241,13 @@ export type {
   EvLine,
   EventEvResponse,
   EventProjectionsResponse,
+  SportWinProbabilityResponse,
+  EventWinProbabilityResponse,
+  WinProbabilityHistoryResponse,
+  WinProbabilityRow,
+  WinProbabilityPoint,
+  EventFactsResponse,
+  PropFact,
   ProjectionRow,
   EventEvCalcResponse,
   BestPrice,
@@ -274,4 +283,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.104.0";
+export const VERSION = "0.105.0";

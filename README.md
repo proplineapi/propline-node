@@ -1075,6 +1075,22 @@ for (const row of proj.projections) {
 }
 ```
 
+### Win probability and prop facts (Hobby+)
+
+```ts
+// Each team's chance to win, from the median of 3+ books' moneylines.
+const { events } = await client.getWinProbability("basketball_nba");
+
+// The line for a win probability chart.
+const chart = await client.getEventWinProbabilityHistory("basketball_nba", 1032290, {
+  interval: "5m",
+});
+
+// Printable facts about a game's player props. They describe the past.
+const { facts } = await client.getEventFacts("basketball_nba", 1035201);
+facts.forEach((f) => console.log(f.text));
+```
+
 ### Best line — cross-book line shopping (Hobby+)
 
 ```ts
