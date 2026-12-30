@@ -13,7 +13,24 @@ export interface Sport {
   [k: string]: unknown;
 }
 
-export interface Event {
+/**
+ * Soccer only: where a match sits in its competition. Filled about a week
+ * before kickoff; `null` when not known and on every other sport.
+ */
+export interface SoccerStageFields {
+  /** "league", "group", "league_phase", "round_of_16", "quarter_final", "final", "promotion_final", ... */
+  stage?: string | null;
+  /** The round's name as text ("Round of 16"). `null` on league matches. */
+  round?: string | null;
+  /** 1 or 2 on a two-legged tie, else `null`. */
+  leg?: number | null;
+  /** 2 on a two-legged tie, else `null`. */
+  legs_total?: number | null;
+  /** Can a level score lead to extra time under the competition's rules. */
+  extra_time_possible?: boolean | null;
+}
+
+export interface Event extends SoccerStageFields {
   id: number | string;
   sport_key: string;
   home_team: string;
@@ -605,7 +622,7 @@ export interface OddsClosingResponse {
   [k: string]: unknown;
 }
 
-export interface ScoreEvent {
+export interface ScoreEvent extends SoccerStageFields {
   id: number | string;
   /** Time left in the period ("6:02"). NBA live games only; `null` otherwise. */
   clock?: string | null;
@@ -646,6 +663,14 @@ export interface ScoreEvent {
   status: "upcoming" | "in_progress" | "final" | string;
   home_score: number | null;
   away_score: number | null;
+  /** Soccer only. `null` until known, false once a match ends without extra time. */
+  went_to_extra_time?: boolean | null;
+  /** Soccer only. `null` until known, false once a match ends without a shoot-out. */
+  went_to_penalties?: boolean | null;
+  /** Soccer only: home goals after 90 minutes, the score books settle on. */
+  regulation_home_score?: number | null;
+  /** Soccer only: away goals after 90 minutes. */
+  regulation_away_score?: number | null;
   [k: string]: unknown;
 }
 

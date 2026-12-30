@@ -123,6 +123,7 @@ export type {
   DepthSnapshot,
   DepthHistoryLevel,
   ScoreEvent,
+  SoccerStageFields,
   MlbGrandSalamiBook,
   MlbGrandSalamiResponse,
   NhlDailyGoalsTotalBook,
@@ -273,4 +274,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.103.0";
+export const VERSION = "0.104.0";
