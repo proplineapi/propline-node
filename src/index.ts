@@ -134,6 +134,8 @@ export type {
   EventIds,
   EventIdsBook,
   BookAccuracyReport,
+  GameLineAccuracyReport,
+  GameLineAccuracyRow,
   BookAccuracyOptions,
   GolfRound,
   GolfRoundSplit,

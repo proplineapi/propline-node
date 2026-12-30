@@ -38,6 +38,7 @@ import type {
   NhlDailyGoalsTotalResponse,
   ResolutionSummary,
   BookAccuracyReport,
+  GameLineAccuracyReport,
   EventIds,
   BookAccuracyOptions,
   GolfRoundsResponse,
@@ -1330,10 +1331,17 @@ export class PropLine {
     });
   }
 
-  getBookAccuracy(options: BookAccuracyOptions = {}): Promise<BookAccuracyReport> {
+  getBookAccuracy(
+    options: BookAccuracyOptions & { type: "game_lines" },
+  ): Promise<GameLineAccuracyReport>;
+  getBookAccuracy(options?: BookAccuracyOptions): Promise<BookAccuracyReport>;
+  getBookAccuracy(
+    options: BookAccuracyOptions = {},
+  ): Promise<BookAccuracyReport | GameLineAccuracyReport> {
     const params: Record<string, string> = { days: String(options.days ?? 30) };
     if (options.sport) params.sport = options.sport;
-    return this._request<BookAccuracyReport>("GET", "/books/accuracy", { params });
+    if (options.type) params.type = options.type;
+    return this._request<BookAccuracyReport | GameLineAccuracyReport>("GET", "/books/accuracy", { params });
   }
 
   /**

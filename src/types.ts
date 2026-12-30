@@ -780,7 +780,32 @@ export interface BookAccuracyReport {
   [k: string]: unknown;
 }
 
+/** One book's row with `type: "game_lines"`: `lines` instead of `props`. */
+export type GameLineAccuracyRow = Pick<
+  BookAccuracyRow,
+  | "key" | "title" | "brier" | "consensus_brier" | "skill_bp"
+  | "skill_ci95_bp" | "verdict" | "margin_pct"
+> & {
+  /** Closing lines scored: one per game per market. */
+  lines: number;
+};
+
+/** GET /v1/books/accuracy?type=game_lines: full-game moneyline, spread and
+ * total in the US leagues. `by_market` keys are h2h / spreads / totals. */
+export interface GameLineAccuracyReport {
+  days: number;
+  sport: string | null;
+  method: string;
+  total_lines: number;
+  books: GameLineAccuracyRow[];
+  by_sport: Record<string, GameLineAccuracyRow[]>;
+  by_market: Record<string, GameLineAccuracyRow[]>;
+  [k: string]: unknown;
+}
+
 export interface BookAccuracyOptions {
+  /** "props" (default) or "game_lines". */
+  type?: "props" | "game_lines";
   /** Look-back window, 7-120 (default 30). */
   days?: number;
   /** Optional sport key, e.g. "baseball_mlb". */
@@ -1367,6 +1392,11 @@ export interface EvOutcome {
   is_plus_ev: boolean;
   /** When this book last delivered the market (ISO time), or null. */
   last_update?: string | null;
+  /** Only on a book that helped set this line's fair price: this price
+   * against the median of the OTHER books (2+). `is_plus_ev` ignores it. */
+  others_ev_pct?: number | null;
+  others_fair_prob?: number | null;
+  others_books?: string[] | null;
   [k: string]: unknown;
 }
 
