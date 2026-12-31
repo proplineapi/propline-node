@@ -45,6 +45,8 @@ import type {
   GolfRoundsOptions,
   GolfTournament,
   GolfTournamentsOptions,
+  GolfLeaderboard,
+  GolfLeaderboardOptions,
   InjuryReport,
   InjuryReportOptions,
   InjuryHistory,
@@ -1380,6 +1382,16 @@ export class PropLine {
       `/golf/players/${encodeURIComponent(player)}/rounds`,
       { params }
     );
+  }
+
+  /**
+   * This week's golf tournament, live: positions, totals, tee times, groups
+   * and every player's score on each hole with par and yardage. Free tier.
+   */
+  getGolfLeaderboard(options: GolfLeaderboardOptions = {}): Promise<GolfLeaderboard> {
+    const params: Record<string, string> = { tour: options.tour ?? "pga" };
+    if (options.eventId !== undefined) params.event_id = String(options.eventId);
+    return this._request<GolfLeaderboard>("GET", "/golf/leaderboard", { params });
   }
 
   /** Golf tournaments we hold round data for, newest first. Free tier. */

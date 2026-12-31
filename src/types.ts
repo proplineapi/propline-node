@@ -894,6 +894,83 @@ export interface GolfTournament {
   player_rounds: number;
 }
 
+/** One hole a player has finished. */
+export interface GolfHole {
+  hole: number;
+  strokes: number;
+  to_par: number | null;
+  par: number | null;
+  /** Scorecard yardage; null until the course is known. */
+  yards: number | null;
+  /** When PropLine first read the score (not when it was posted), or null. */
+  seen_at: string | null;
+}
+
+export interface GolfLeaderboardRound {
+  round: number;
+  strokes: number | null;
+  to_par: number | null;
+  tee_time: string | null;
+  start_hole: number | null;
+  holes_played: number | null;
+  course: string | null;
+  /** In the order played. */
+  holes: GolfHole[];
+}
+
+export interface GolfLeaderboardPlayer {
+  player_id: string;
+  player_name: string;
+  country: string | null;
+  amateur: boolean;
+  position: string | null;
+  tied: boolean;
+  sort_order: number | null;
+  status: string | null;
+  total_to_par: number | null;
+  total_strokes: number | null;
+  current_round: number | null;
+  thru: number | null;
+  current_hole: number | null;
+  start_hole: number | null;
+  tee_time: string | null;
+  rounds: GolfLeaderboardRound[];
+}
+
+export interface GolfLeaderboard {
+  tour: string;
+  espn_event_id: string;
+  tournament: string;
+  start_date: string | null;
+  end_date: string | null;
+  status: string;
+  final: boolean;
+  current_round: number | null;
+  rounds_scheduled: number | null;
+  cut_round: number | null;
+  cut_score: number | null;
+  /** False where the source has no hole scores (DP World, LIV, most LPGA). */
+  holes_available: boolean;
+  fetched_at: string;
+  courses: {
+    id: string;
+    name: string;
+    par: number | null;
+    yards: number | null;
+    host: boolean;
+    holes: { hole: number; par: number | null; yards: number | null }[];
+  }[];
+  groups: { round: number; tee_time: string; start_hole: number; player_ids: string[] }[];
+  players: GolfLeaderboardPlayer[];
+}
+
+export interface GolfLeaderboardOptions {
+  /** pga (default), dp_world, liv, lpga, korn_ferry or champions. */
+  tour?: string;
+  /** `espn_event_id` of another or a past tournament. */
+  eventId?: string | number;
+}
+
 export interface GolfTournamentsOptions {
   tour?: string;
   season?: number;

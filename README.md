@@ -596,6 +596,15 @@ const h = await client.getHistoryCoverage("baseball_mlb");
 for (const b of h.bookmakers) console.log(b.key, b.history_start, b.props_start);
 ```
 
+### Live golf leaderboard with hole scores (free)
+
+```ts
+const board = await client.getGolfLeaderboard({ tour: "pga" });
+for (const p of board.players.slice(0, 5)) {
+  console.log(p.position, p.player_name, p.total_to_par, "thru", p.thru, p.rounds.at(-1)?.holes);
+}
+```
+
 ### Golf round history (free)
 
 Every completed round for every golfer, by tour (pga, dp_world, liv, lpga,

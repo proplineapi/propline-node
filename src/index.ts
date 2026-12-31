@@ -146,6 +146,11 @@ export type {
   GolfRoundsOptions,
   GolfTournament,
   GolfTournamentsOptions,
+  GolfHole,
+  GolfLeaderboard,
+  GolfLeaderboardOptions,
+  GolfLeaderboardPlayer,
+  GolfLeaderboardRound,
   InjuryStatusCode,
   InjuredPlayer,
   InjuryReport,
@@ -283,4 +288,4 @@ export const Bookmakers = {
 
 export type BookmakerKey = (typeof Bookmakers)[keyof typeof Bookmakers];
 
-export const VERSION = "0.105.0";
+export const VERSION = "0.106.0";
